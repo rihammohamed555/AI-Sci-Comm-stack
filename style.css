@@ -1,12 +1,14 @@
 :root {
-  --bg: #f5f6f8;
-  --card: #ffffff;
-  --text: #1c2430;
-  --muted: #5b6676;
-  --border: #d8dde4;
-  --accent: #1f5fbf;
-  --accent-hover: #184c99;
-  --error: #b3261e;
+  --bg: #0e0f12;
+  --card: #17191e;
+  --field: #1f2228;
+  --text: #ffffff;
+  --muted: #b4b8c0;
+  --border: #2c3038;
+  --accent: #ffd23f;
+  --accent-hover: #ffe27a;
+  --accent-ink: #14120a;
+  --error: #ff7a6b;
 }
 
 * { box-sizing: border-box; }
@@ -15,30 +17,72 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: var(--bg);
+  gap: 28px;
+  padding: 32px 24px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 210, 63, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255, 210, 63, 0.06), transparent 45%),
+    var(--bg);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.5;
 }
 
+/* Brand header */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 0 0 14px rgba(255, 210, 63, 0.45);
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  text-transform: lowercase;
+}
+
+/* Card */
 .card {
   width: 100%;
   max-width: 560px;
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
   border-radius: 12px;
   padding: 40px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 h1 {
   margin: 0 0 8px;
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.highlight {
+  color: var(--accent);
 }
 
 .subtitle {
@@ -52,6 +96,7 @@ label {
   font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 6px;
+  color: var(--text);
 }
 
 input, select {
@@ -59,10 +104,12 @@ input, select {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--field);
   color: var(--text);
   margin-bottom: 20px;
 }
+
+input::placeholder { color: #7d828c; }
 
 input:focus, select:focus, button:focus-visible {
   outline: 2px solid var(--accent);
@@ -82,25 +129,29 @@ input.invalid { border-color: var(--error); margin-bottom: 4px; }
 
 button {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   padding: 12px 16px;
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
-button:hover { background: var(--accent-hover); }
+button:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 18px rgba(255, 210, 63, 0.35);
+}
 
 .result {
   margin-top: 28px;
   padding: 16px 18px;
   border-left: 3px solid var(--accent);
-  background: #f0f4fb;
+  background: rgba(255, 210, 63, 0.07);
   border-radius: 6px;
   font-size: 0.95rem;
 }
 .result p { margin: 0 0 6px; }
 .result p:last-child { margin: 0; color: var(--muted); }
+.result strong { color: var(--accent); }
 .result a { color: var(--accent); word-break: break-all; }
