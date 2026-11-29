@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Science Communication Team</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Your Science Communication Team</h1>
+    <p class="subtitle">Paste a researcher's institutional profile and choose a focus to draft a script.</p>
+
+    <form id="draft-form" novalidate>
+      <label for="profile-url">Researcher's institutional profile URL</label>
+      <input type="url" id="profile-url" name="profile-url"
+             placeholder="https://university.edu/people/jane-doe" required>
+      <p class="error" id="url-error" role="alert"></p>
+
+      <label for="focus">Script focus</label>
+      <select id="focus" name="focus">
+        <option value="their research overall">Their research overall</option>
+        <option value="artificial muscles">Artificial muscles</option>
+        <option value="biohybrid robotics">Biohybrid robotics</option>
+      </select>
+
+      <button type="submit" id="submit-btn">
+        Create first draft of script on <span id="focus-label">their research overall</span>
+      </button>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
